@@ -1,0 +1,73 @@
+<div class="max-w-md w-full space-y-8">
+  <div class="flex flex-col items-center gap-2">
+    <img class="w-18" src="/assets/images/logo.png" alt="Logo" />
+    <p class="text-2xl text-center">Create An Account</p>
+  </div>
+
+  <div class="px-5 py-10 rounded-2xl shadow-lg">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+      <!-- Error message -->
+      @if (store.error()) {
+      <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md text-sm">
+        {{ store.error() }}
+      </div>
+      }
+
+      <!-- Email field -->
+      <mat-form-field class="w-full">
+        <mat-label>Email address</mat-label>
+        <input
+          matInput
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+        />
+
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+        <mat-error>{{ getErrorMessage('email') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password field -->
+      <mat-form-field class="w-full">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+        />
+
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+        <mat-error>{{ getErrorMessage('password') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Submit button -->
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="form.invalid || store.isLoading()"
+        class="w-full py-3 text-lg"
+      >
+        @if (store.isLoading()) { Signing in... } @else { Sign in }
+      </button>
+
+      <!-- Forgot password link -->
+      <div class="text-center">
+        <a href="#" class="text-sm text-blue-600 hover:text-blue-500"> Forgot your password? </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Sign up link -->
+  <div class="text-center">
+    <p class="text-sm text-gray-600">
+      Don't have an account?
+      <a routerLink="/register" class="font-medium text-blue-600 hover:text-blue-500"> Sign up </a>
+    </p>
+  </div>
+</div>
